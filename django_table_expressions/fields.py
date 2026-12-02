@@ -23,6 +23,11 @@ class CompositeField(models.Field):
     def __init__(self, *fields: Field, **named_fields: Field) -> None:
         if fields and named_fields:
             raise TypeError("Use positional named fields or keyword fields, not both.")
+        if any(
+            not isinstance(field, models.Field)
+            for field in fields or named_fields.values()
+        ):
+            raise TypeError("CompositeField arguments must be Field instances.")
         self.fields = tuple(copy(field) for field in fields or named_fields.values())
         if named_fields:
             for name, field in zip(named_fields, self.fields, strict=True):
@@ -35,7 +40,7 @@ class CompositeField(models.Field):
             raise ValueError("CompositeField output names must be unique.")
         if any(isinstance(field, CompositeField) for field in self.fields):
             raise ValueError("Nested CompositeField outputs are not supported.")
-        super().__init__()
+        super().__init__(null=any(field.null for field in self.fields))
 
     def deconstruct(self) -> tuple[str | None, str, list[object], dict[str, object]]:
         return (

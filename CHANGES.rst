@@ -4,6 +4,11 @@ Changelog
 Unreleased
 ----------
 
+* Derive ``CompositeField`` nullability from its component fields, including
+  when cloning the field.
+* Reject non-field composite components with ``TypeError`` in both constructor
+  styles.
+
 0.3.0 (2026-12-02)
 ------------------
 
