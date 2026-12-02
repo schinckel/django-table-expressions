@@ -4,6 +4,9 @@ Changelog
 Unreleased
 ----------
 
+0.3.0 (2026-12-02)
+------------------
+
 * Rename the distribution to ``django-table-expressions`` and the import package
   to ``django_table_expressions``. Update imports from ``django_derived_relation``.
 

@@ -8,8 +8,8 @@ The public queryset syntax follows `accepted Django DEP 24
 An optional ``Join`` wrapper adds explicit LEFT/INNER joins and ON conditions.
 Correlation is inferred; there is no ``lateral=True`` switch.
 
-This API and project name are under development. No release has been published
-as ``django-table-expressions``; version 0.2.0 was published as
+Version 0.3.0 introduces the DEP-style API and the ``django-table-expressions``
+project name. Releases through 0.2.0 were published as
 ``django-derived-relation`` with the earlier API.
 The adapter uses Django's private query/compiler APIs and requires compatibility
 tests as Django evolves. It supports Python 3.10+ with compatible Django
@@ -33,7 +33,7 @@ the data and execution plan.
 Installation and managers
 =========================
 
-After the first release under the new name, install from PyPI:
+Install from PyPI:
 
 .. code-block:: shell
 
@@ -495,17 +495,8 @@ tag, builds a wheel and source distribution, validates their metadata, and
 publishes through PyPI Trusted Publishing when a ``v<version>`` tag is pushed.
 Routine branch pushes only run tests.
 
-Before the first release under the new name, configure a PyPI pending publisher
-with these settings:
-
-* Project: ``django-table-expressions``
-* Repository owner: ``schinckel``
-* Repository: ``django-table-expressions``
-* Workflow: ``release.yml``
-* Environment: ``pypi``
-
-The previous project's publisher does not cover the renamed project and
-repository. No PyPI API token is needed.
+PyPI Trusted Publishing is configured for ``schinckel/django-table-expressions``,
+workflow ``release.yml``, and environment ``pypi``. No PyPI API token is needed.
 
 Record user-visible changes under ``Unreleased`` in ``CHANGES.rst`` as they
 are made. Before releasing, move those entries under a heading such as
